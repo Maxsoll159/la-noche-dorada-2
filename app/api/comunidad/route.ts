@@ -23,9 +23,9 @@ import {
   type RespuestaComunidad,
   type RespuestaPronostico,
 } from "@/lib/api/tipos";
-import { codigoDeVotos } from "@/lib/compartir";
-import { PRONOSTICOS_ACTIVOS } from "@/lib/evento";
-import { sesion } from "@/lib/supabase/servidor";
+import { codigoDeVotos, votosDeCodigo } from "@/lib/compartir";
+import { COMBATES, PRONOSTICOS_ACTIVOS } from "@/lib/evento";
+import { clientePublico, sesion } from "@/lib/supabase/servidor";
 
 const cerrado = () =>
   fallo("La comunidad se habilita en la segunda fase.", 409);
@@ -46,6 +46,8 @@ export async function GET(request: NextRequest) {
     return peticionInvalida();
 
   const { supabase, usuario } = await sesion();
+  if (orden === "plenos") return plenos(supabase, usuario, desde);
+
   let consulta = supabase
     .from("pronosticos_publicados")
     .select(COLUMNAS_PRONOSTICO, { count: "exact" });
@@ -71,6 +73,57 @@ export async function GET(request: NextRequest) {
     ),
     total: count ?? data.length,
     hayMas: data.length > POR_PAGINA,
+  });
+}
+
+type Sesion = Awaited<ReturnType<typeof sesion>>;
+
+// Los que acertaron los ocho combates. Se filtra con el mismo código que
+// pinta la tarjeta (no con los votos actuales), así el filtro muestra justo
+// las tarjetas con la cinta de "Pleno". Son pocos cientos de filas: se leen
+// todas y se pagina aquí.
+async function plenos(
+  supabase: Sesion["supabase"],
+  usuario: Sesion["usuario"],
+  desde: number,
+) {
+  const { data: combates, error: errorCombates } = await clientePublico()
+    .from("combates")
+    .select("numero, ganador");
+  if (errorCombates) {
+    console.error(
+      "comunidad: no se pudieron leer los ganadores",
+      errorCombates,
+    );
+    return fallo("No pudimos cargar la comunidad.", 502);
+  }
+  const ganadores = new Map(combates.map((c) => [c.numero, c.ganador]));
+  const resueltos = COMBATES.every((c) => ganadores.get(c.n));
+
+  const { data, error } = await supabase
+    .from("pronosticos_publicados")
+    .select(COLUMNAS_PRONOSTICO)
+    .order("actualizado_en", { ascending: false })
+    .range(0, 4999);
+  if (error) {
+    console.error("comunidad: no se pudo leer el feed", error);
+    return fallo("No pudimos cargar la comunidad.", 502);
+  }
+
+  const filas = resueltos
+    ? data.filter((f) => {
+        const votos = votosDeCodigo(f.codigo);
+        return (
+          !!votos && COMBATES.every((c) => votos[c.n] === ganadores.get(c.n))
+        );
+      })
+    : [];
+  const pagina = filas.slice(desde, desde + POR_PAGINA);
+
+  return json<RespuestaComunidad>({
+    pronosticos: await pronosticosPublicos(supabase, pagina, usuario),
+    total: filas.length,
+    hayMas: filas.length > desde + POR_PAGINA,
   });
 }
 

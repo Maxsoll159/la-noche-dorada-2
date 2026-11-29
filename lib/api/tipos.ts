@@ -49,6 +49,7 @@ export const ORDENES_COMUNIDAD = [
   "recientes",
   "populares",
   "comentados",
+  "plenos",
 ] as const;
 export type OrdenComunidad = (typeof ORDENES_COMUNIDAD)[number];
 

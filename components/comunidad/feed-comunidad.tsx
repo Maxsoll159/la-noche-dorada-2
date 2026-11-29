@@ -21,6 +21,7 @@ const ETIQUETA: Record<OrdenComunidad, string> = {
   recientes: "Recientes",
   populares: "Populares",
   comentados: "Más comentados",
+  plenos: "🏆 Acertaron todo",
 };
 
 const numero = new Intl.NumberFormat("es-PE");
@@ -233,7 +234,9 @@ export function FeedComunidad() {
           </span>
           {total === null
             ? "Pronósticos publicados"
-            : `${numero.format(total)} ${total === 1 ? "pronóstico publicado" : "pronósticos publicados"}`}
+            : orden === "plenos"
+              ? `${numero.format(total)} ${total === 1 ? "acertó los 8 combates" : "acertaron los 8 combates"}`
+              : `${numero.format(total)} ${total === 1 ? "pronóstico publicado" : "pronósticos publicados"}`}
         </p>
         <div
           role="tablist"
@@ -279,10 +282,14 @@ export function FeedComunidad() {
             <IconoTrofeo size={36} strokeWidth={1.5} />
           </span>
           <p className="font-display text-[22px] tracking-wide text-crema uppercase">
-            Todavía nadie publicó sus pronósticos
+            {orden === "plenos"
+              ? "Nadie acertó los 8 combates"
+              : "Todavía nadie publicó sus pronósticos"}
           </p>
           <p className="font-cond text-[12px] font-semibold tracking-[0.14em] text-tenue uppercase">
-            Sé la primera persona en compartir tu quiniela
+            {orden === "plenos"
+              ? "Entre los pronósticos publicados no hay ningún pleno"
+              : "Sé la primera persona en compartir tu quiniela"}
           </p>
         </div>
       ) : (
