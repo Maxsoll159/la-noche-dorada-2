@@ -5,9 +5,10 @@ import { Seccion } from "@/components/ui/seccion";
 
 const estelar = COMBATES.find((c) => c.estelar) ?? COMBATES[0];
 const semifondo = COMBATES.find((c) => c.billing === "Semifondo");
-const precioMinimo = ZONAS.flatMap((z) => (z.actual ? [z.actual] : [])).reduce(
-  (min, p) => (precioNumero(p) < precioNumero(min) ? p : min),
-);
+// null cuando ninguna zona tiene precio (todo agotado).
+const precioMinimo = ZONAS.flatMap((z) => (z.actual ? [z.actual] : [])).reduce<
+  string | null
+>((min, p) => (min && precioNumero(min) <= precioNumero(p) ? min : p), null);
 const sillaDeRuedas = ZONAS.find((z) => z.nombre.includes("silla de ruedas"));
 const aforo = new Intl.NumberFormat("es-PE").format(EVENTO.aforo);
 
@@ -96,10 +97,19 @@ const PREGUNTAS: readonly ItemAcordeon[] = [
         <a href={EVENTO.entradasUrl} target="_blank" rel="noreferrer">
           Ticketmaster.pe
         </a>
-        . Hoy corre la <strong>{PREVENTAS.actual.nombre}</strong>,{" "}
-        {PREVENTAS.actual.vigencia}, con precios desde{" "}
-        <strong>{precioMinimo}</strong>. Mira todas las zonas en{" "}
-        <a href="#entradas">Entradas</a>.
+        .{" "}
+        {precioMinimo ? (
+          <>
+            Hoy corre la <strong>{PREVENTAS.actual.nombre}</strong>,{" "}
+            {PREVENTAS.actual.vigencia}, con precios desde{" "}
+            <strong>{precioMinimo}</strong>.
+          </>
+        ) : (
+          <>
+            <strong>Todas las zonas se agotaron.</strong>
+          </>
+        )}{" "}
+        Mira todas las zonas en <a href="#entradas">Entradas</a>.
       </p>
     ),
   },
@@ -127,6 +137,8 @@ const PREGUNTAS: readonly ItemAcordeon[] = [
                   y cuesta {sillaDeRuedas.actual} en la{" "}
                   {PREVENTAS.actual.nombre}.
                 </>
+              ) : sillaDeRuedas.agotado ? (
+                <>, pero ya se agotó.</>
               ) : (
                 <>
                   , pero no está a la venta en la {PREVENTAS.actual.nombre}.

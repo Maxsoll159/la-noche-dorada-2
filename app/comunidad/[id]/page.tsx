@@ -19,7 +19,7 @@ import { CASA_APUESTAS, COMBATES, EVENTO } from "@/lib/evento";
 import { haceCuanto } from "@/lib/formato";
 import { clientePublico } from "@/lib/supabase/servidor";
 import { AccionesPronostico } from "@/components/comunidad/acciones-pronostico";
-import { RejillaElecciones } from "@/components/comunidad/rejilla-elecciones";
+import { RejillaConResultados } from "@/components/comunidad/rejilla-con-resultados";
 import { Comentarios } from "@/components/peleador/comentarios";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -185,7 +185,7 @@ export default async function Page(props: PageProps<"/comunidad/[id]">) {
                 <span aria-hidden className="h-px flex-1 bg-linea" />
                 <span className="text-tenue">Del combate 01 al estelar</span>
               </p>
-              <RejillaElecciones elecciones={elecciones} grande />
+              <RejillaConResultados elecciones={elecciones} grande />
             </div>
 
             <div className="flex w-full flex-col items-center gap-4 rounded-sm border border-oro-profundo bg-oro-tinte px-5 py-6 text-center sm:px-8">

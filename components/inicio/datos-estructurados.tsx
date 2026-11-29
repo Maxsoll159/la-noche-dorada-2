@@ -69,16 +69,23 @@ export function DatosEstructurados() {
       name: p.nombre,
       url: p.url,
     })),
-    offers: {
-      "@type": "AggregateOffer",
-      url: EVENTO.entradasUrl,
-      availability: "https://schema.org/InStock",
-      priceCurrency: "PEN",
-      lowPrice: Math.min(...precios),
-      highPrice: Math.max(...precios),
-      offerCount: precios.length,
-      category: "primary",
-    },
+    offers: precios.length
+      ? {
+          "@type": "AggregateOffer",
+          url: EVENTO.entradasUrl,
+          availability: "https://schema.org/InStock",
+          priceCurrency: "PEN",
+          lowPrice: Math.min(...precios),
+          highPrice: Math.max(...precios),
+          offerCount: precios.length,
+          category: "primary",
+        }
+      : {
+          "@type": "Offer",
+          url: EVENTO.entradasUrl,
+          availability: "https://schema.org/SoldOut",
+          category: "primary",
+        },
     performer: PELEADORES.map((p) => ({
       "@type": "Person",
       name: p.nombre,

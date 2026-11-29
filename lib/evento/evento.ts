@@ -24,11 +24,14 @@ export const PRESENTACION = {
 
 export const PRONOSTICOS_ACTIVOS = true;
 
-// Reproductor de Kick en el hero de la portada (#en-vivo). En true reemplaza
-// la cuenta regresiva y los botones de entradas/pronósticos y achica el logo;
-// en false el hero vuelve a ser el de siempre.
+// Video de la noche en el hero de la portada (#en-vivo). En true reemplaza la
+// cuenta regresiva y los botones de entradas/pronósticos y achica el logo; en
+// false el hero vuelve a ser el de siempre. `youtube` es el id del video
+// (youtube.com/watch?v=<id>): la noche completa, ya terminada la transmisión
+// en vivo por Kick.
 export const TRANSMISION = {
   activo: true,
+  youtube: "nIKXtDr5Tjk",
 } as const;
 
 // Modal de anuncio en la portada. Se muestra una vez por dispositivo: cambiar
@@ -40,16 +43,27 @@ export const TRANSMISION = {
 // fotos; el Calvo va sin recortar). `boton` es a dónde lleva el botón.
 export const HITO = {
   activo: true,
-  clave: "artistas-2",
-  cifra: null as number | null,
-  imagen: "/artistas/hermanos-yaipen.webp" as string | null,
-  fotoRedonda: true,
-  antetitulo: "Nuevo artista confirmado",
-  titulo: "¡Hermanos Yaipén se suma a la noche!",
-  texto: "Ya son dos: Bareto y Hermanos Yaipén",
+  clave: "gracias-1",
+  cifra: 3407 as number | null,
+  imagen: null as string | null,
+  fotoRedonda: false,
+  antetitulo: "Gracias, comunidad",
+  titulo: "¡Qué noche vivimos!",
+  texto: "3,407 personas armaron sus pronósticos",
   detalle:
-    "La cumbia también sube al ring. Escucha sus canciones en la web y ven a gozarla en el Coliseo.",
-  boton: { texto: "Ver los artistas", href: "/artistas" },
+    "La Noche Dorada II fue un evento increíble y esta web la armamos entre todos: gracias por entrar, votar, armar sus pronósticos y comentar cada pelea. Nos vemos en la próxima.",
+  // Aviso destacado en su propio recuadro, bajo el detalle.
+  aviso:
+    "Esta no fue la web oficial del evento: es un proyecto independiente, hecho para la comunidad." as
+      string | null,
+  // Firma opcional, en su propia línea bajo el detalle.
+  firma: "Martín Ríos Tineo, creador de la web" as string | null,
+  // Contacto opcional del creador, bajo la firma.
+  contacto: {
+    texto: "¿Necesitas una web o un proyecto? Contáctame",
+    url: "https://www.linkedin.com/in/martin-rios-tineo/",
+  } as { texto: string; url: string } | null,
+  boton: { texto: "Ver resultados", href: "/#pronosticos" },
 } as const;
 
 // Franja de anuncio fija sobre el header, en todas las páginas. `activo` en
@@ -83,7 +97,6 @@ export const PREVENTAS = {
 export const REDES_ACTUALIZADAS = "septiembre de 2026";
 
 export const NAV: readonly { href: string; label: string; tag?: string }[] = [
-  { href: "/#en-vivo", label: "En vivo", tag: "Ahora" },
   { href: "/#cara-a-cara", label: "Cara a cara" },
   { href: "/#pronosticos", label: "Pronósticos" },
   { href: "/artistas", label: "Artistas", tag: "Nuevo" },

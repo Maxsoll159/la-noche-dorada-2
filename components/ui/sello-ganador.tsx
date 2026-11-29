@@ -82,3 +82,11 @@ export function SelloGanador({
   if (!useGano(slug)) return null;
   return <Sello className={className} />;
 }
+
+// Número de combate → lado ganador, para los que ya tienen resultado.
+export function useGanadores() {
+  const { conteos } = useConteos(PRONOSTICOS_ACTIVOS);
+  return Object.fromEntries(
+    Object.entries(conteos).map(([n, c]) => [n, c.ganador]),
+  ) as Record<string, "a" | "b" | null>;
+}

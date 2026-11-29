@@ -1,7 +1,8 @@
 // `actual` es el precio de la fase en curso; null si la zona no se vende en
 // esta fase. `agotado` marca las zonas sin stock. `anterior` es el precio de la
 // fase previa, para mostrar el descuento tachado. Precios de la tabla oficial
-// de Ticketmaster.pe, Black Friday (hasta agotar stock); antes, Preventa 3.
+// de Ticketmaster.pe. Desde el día del evento (28 de noviembre) todas las
+// zonas están agotadas.
 export const ZONAS: readonly {
   nombre: string;
   detalle: string | null;
@@ -14,15 +15,17 @@ export const ZONAS: readonly {
     nombre: "Tribuna alta",
     detalle: "Anillo exterior",
     color: "#FFFFFF",
-    actual: "S/ 85.00",
-    anterior: "S/ 115.00",
+    actual: null,
+    anterior: null,
+    agotado: true,
   },
   {
     nombre: "Tribuna baja",
     detalle: "Sectores A, B, C, D, E y F",
     color: "#B0182B",
-    actual: "S/ 153.00",
-    anterior: "S/ 207.00",
+    actual: null,
+    anterior: null,
+    agotado: true,
   },
   {
     nombre: "Golden izquierda",
@@ -44,8 +47,9 @@ export const ZONAS: readonly {
     nombre: "Zona para silla de ruedas",
     detalle: "Accesos junto a los sectores B y E",
     color: "#8a8a92",
-    actual: "S/ 205.70",
-    anterior: "S/ 278.30",
+    actual: null,
+    anterior: null,
+    agotado: true,
   },
 ];
 

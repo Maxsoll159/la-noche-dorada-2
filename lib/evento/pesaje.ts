@@ -13,7 +13,7 @@
 export const PESAJE = {
   enVivo: false,
   dia: "Viernes 27 de noviembre",
-  youtube: null as string | null,
+  youtube: "vrhiOHWgH7Q" as string | null,
 } as const;
 
 export const PESOS_OFICIALES: Record<

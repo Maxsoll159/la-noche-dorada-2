@@ -10,6 +10,7 @@ import { CabeceraPeleador } from "@/components/peleador/cabecera-peleador";
 import { NavegacionPeleadores } from "@/components/peleador/navegacion-peleadores";
 import { OtrosCombates } from "@/components/peleador/otros-combates";
 import { SuCombate } from "@/components/peleador/su-combate";
+import { VideoPelea } from "@/components/ui/video-pelea";
 import { ApoyoPeleador } from "@/components/pronosticos/apoyo-peleador";
 import { Seccion } from "@/components/ui/seccion";
 
@@ -111,6 +112,23 @@ export default async function Page(props: PageProps<"/peleadores/[slug]">) {
   };
 
   const secciones = [
+    ...(combate.pelea
+      ? [
+          {
+            id: "pelea",
+            antetitulo: "Míralo otra vez",
+            titulo: "La pelea completa",
+            cuerpo: (
+              <div className="mx-auto w-full max-w-[64rem]">
+                <VideoPelea
+                  id={combate.pelea}
+                  titulo={`${combate.a.nombre} vs ${combate.b.nombre}`}
+                />
+              </div>
+            ),
+          },
+        ]
+      : []),
     {
       id: "pronostico",
       antetitulo: "La comunidad",

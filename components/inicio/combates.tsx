@@ -6,6 +6,7 @@ import { BANDERAS, COMBATES, type Combate } from "@/lib/evento";
 import { FILAS_TAPE } from "@/components/peleador/ficha-tape";
 import { Bandera } from "@/components/ui/bandera";
 import { Revelar } from "@/components/ui/revelar";
+import { BotonPelea } from "@/components/ui/video-pelea";
 import { Seccion } from "@/components/ui/seccion";
 
 const CARTELERA = [...COMBATES].sort((x, y) => x.n.localeCompare(y.n));
@@ -73,6 +74,13 @@ function CardCombate({ c }: { c: Combate }) {
           }
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
+        {c.pelea && (
+          <BotonPelea
+            id={c.pelea}
+            titulo={`${c.a.nombre} vs ${c.b.nombre}`}
+            sobreArte
+          />
+        )}
       </div>
 
       <div
@@ -133,18 +141,26 @@ function CardCombate({ c }: { c: Combate }) {
           × 2 min
         </p>
 
-        <a
-          href="#pronosticos"
-          className="flex min-h-9 w-fit items-center gap-2 rounded-sm border border-oro-profundo px-2.5 py-1.5 font-cond text-[11px] font-bold tracking-[0.14em] text-oro uppercase transition-colors hover:border-oro hover:bg-oro-tinte sm:px-3.5 sm:py-2 sm:tracking-[0.16em]"
-        >
-          <span className="sm:hidden">Pronóstico</span>
-          <span className="hidden sm:inline">Ver pronóstico</span>
-          <IconoFlechaDerecha
-            size={12}
-            strokeWidth={2.6}
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          {c.pelea && (
+            <BotonPelea
+              id={c.pelea}
+              titulo={`${c.a.nombre} vs ${c.b.nombre}`}
+            />
+          )}
+          <a
+            href="#pronosticos"
+            className="flex min-h-9 w-fit items-center gap-2 rounded-sm border border-oro-profundo px-2.5 py-1.5 font-cond text-[11px] font-bold tracking-[0.14em] text-oro uppercase transition-colors hover:border-oro hover:bg-oro-tinte sm:px-3.5 sm:py-2 sm:tracking-[0.16em]"
+          >
+            <span className="sm:hidden">Pronóstico</span>
+            <span className="hidden sm:inline">Ver pronóstico</span>
+            <IconoFlechaDerecha
+              size={12}
+              strokeWidth={2.6}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
       </div>
 
       <span

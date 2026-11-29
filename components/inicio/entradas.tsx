@@ -3,14 +3,24 @@ import { IconoExterno } from "@/assets/icons";
 import { EVENTO, PREVENTAS, ZONAS } from "@/lib/evento";
 import { Seccion } from "@/components/ui/seccion";
 
+const AGOTADO = ZONAS.every((z) => z.agotado);
+
 export function Entradas() {
   return (
     <Seccion
       id="entradas"
       fondo="superficie"
-      antetitulo={`${PREVENTAS.actual.nombre} · ${PREVENTAS.actual.vigencia}`}
+      antetitulo={
+        AGOTADO
+          ? "Sold out"
+          : `${PREVENTAS.actual.nombre} · ${PREVENTAS.actual.vigencia}`
+      }
       titulo="Entradas"
-      bajada={`La venta es exclusiva en Ticketmaster.pe. Estas son las zonas y precios del ${EVENTO.sede}.`}
+      bajada={
+        AGOTADO
+          ? `Todas las zonas del ${EVENTO.sede} se agotaron. ¡Gracias por llenar el coliseo!`
+          : `La venta es exclusiva en Ticketmaster.pe. Estas son las zonas y precios del ${EVENTO.sede}.`
+      }
     >
       <div className="grid w-full gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-8">
         <figure className="relative flex items-center justify-center overflow-hidden rounded-sm border border-linea bg-black p-3 sm:p-4">
@@ -31,7 +41,7 @@ export function Entradas() {
           <div className="flex items-center justify-between gap-4 border-b border-linea bg-[#08080b] px-5 py-4 font-cond text-[11px] font-bold tracking-[0.22em] text-oro-medio uppercase sm:px-7">
             <span>Zona</span>
             <span className="text-right">
-              {PREVENTAS.actual.nombre}
+              {AGOTADO ? "Estado" : PREVENTAS.actual.nombre}
               {ZONAS.some((z) => z.anterior) && (
                 <span className="hidden text-tenue sm:inline">
                   {" "}
@@ -90,24 +100,37 @@ export function Entradas() {
             ))}
           </ul>
           <div className="flex flex-col items-center gap-3.5 border-t border-linea bg-oro-tinte px-5 py-6 text-center sm:px-7">
-            <ul className="flex flex-col gap-1 font-cond text-[12px] leading-snug font-semibold tracking-[0.14em] text-tenue uppercase">
-              <li>
-                <span className="text-oro">{PREVENTAS.actual.nombre}</span> ·{" "}
-                {PREVENTAS.actual.vigencia}
-              </li>
-              <li className="text-[11px] text-tenue">
-                Preventas anteriores cerradas · Golden agotadas
-              </li>
-            </ul>
-            <a
-              href={EVENTO.entradasUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2.5 rounded-sm bg-oro px-6 py-4 font-cond text-[15px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.25)] transition-colors hover:bg-oro-claro"
-            >
-              Comprar en Ticketmaster.pe
-              <IconoExterno size={18} strokeWidth={2.2} />
-            </a>
+            {AGOTADO ? (
+              <>
+                <p className="font-display text-[26px] leading-none text-lado-a uppercase sm:text-[30px]">
+                  Entradas agotadas
+                </p>
+                <p className="font-cond text-[12px] font-semibold tracking-[0.14em] text-tenue uppercase">
+                  Todas las zonas se vendieron
+                </p>
+              </>
+            ) : (
+              <>
+                <ul className="flex flex-col gap-1 font-cond text-[12px] leading-snug font-semibold tracking-[0.14em] text-tenue uppercase">
+                  <li>
+                    <span className="text-oro">{PREVENTAS.actual.nombre}</span>{" "}
+                    · {PREVENTAS.actual.vigencia}
+                  </li>
+                  <li className="text-[11px] text-tenue">
+                    Preventas anteriores cerradas · Golden agotadas
+                  </li>
+                </ul>
+                <a
+                  href={EVENTO.entradasUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-sm bg-oro px-6 py-4 font-cond text-[15px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.25)] transition-colors hover:bg-oro-claro"
+                >
+                  Comprar en Ticketmaster.pe
+                  <IconoExterno size={18} strokeWidth={2.2} />
+                </a>
+              </>
+            )}
             <p className="font-cond text-[11px] font-semibold tracking-[0.14em] text-oro-medio uppercase">
               Precios sujetos a disponibilidad · Te llevamos a Ticketmaster.pe
               para completar la compra

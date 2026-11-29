@@ -3,7 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { IconoCerrar, IconoFlechaDerecha } from "@/assets/icons";
+import {
+  IconoCerrar,
+  IconoFlechaDerecha,
+  IconoInfo,
+  IconoLinkedIn,
+} from "@/assets/icons";
 import { HITO } from "@/lib/evento";
 import { LOGO } from "@/lib/imagenes";
 import { Estrellas } from "@/components/ui/estrellas";
@@ -200,7 +205,7 @@ export function Hito() {
       <div
         ref={panel}
         tabIndex={-1}
-        className={`relative w-full max-w-[520px] outline-none ${
+        className={`relative w-full max-w-[720px] outline-none ${
           sale ? "hito-sale" : "hito-entra"
         }`}
       >
@@ -309,7 +314,7 @@ export function Hito() {
 
             <p
               style={entra(260)}
-              className="flex entrada items-center gap-3 font-cond text-[12px] font-bold tracking-[0.3em] text-oro uppercase"
+              className="flex entrada items-center gap-3 font-cond text-[14px] font-bold tracking-[0.3em] text-oro uppercase sm:text-[16px]"
             >
               <span aria-hidden className="h-px w-8 bg-oro-profundo" />
               {HITO.antetitulo}
@@ -323,7 +328,7 @@ export function Hito() {
               {CON_CIFRA && (
                 <p
                   aria-hidden
-                  className={`relative texto-oro -skew-x-6 font-display text-[96px] leading-none tabular-nums transition-[filter] duration-700 sm:text-[124px] ${
+                  className={`relative texto-oro -skew-x-6 font-display text-[80px] leading-none tabular-nums transition-[filter] duration-700 sm:text-[150px] ${
                     celebrando
                       ? "drop-shadow-[0_0_34px_rgba(212,175,55,0.8)]"
                       : "drop-shadow-[0_0_14px_rgba(212,175,55,0.25)]"
@@ -335,7 +340,7 @@ export function Hito() {
               )}
               <h2
                 id="titulo-hito"
-                className={`-mt-1 text-[30px] leading-[1.05] tracking-wide text-crema sm:text-[38px] ${
+                className={`-mt-1 text-[30px] leading-[1.05] tracking-wide text-crema sm:text-[58px] ${
                   CON_CIFRA ? "" : "texto-oro"
                 }`}
               >
@@ -350,13 +355,42 @@ export function Hito() {
 
             <p
               style={entra(500)}
-              className="max-w-[26rem] entrada text-[16px] leading-relaxed text-tenue sm:text-[17px]"
+              className="max-w-[38rem] entrada text-[16px] leading-relaxed text-crema/80 sm:text-[24px]"
             >
               <span className="font-semibold text-oro-claro">
                 {HITO.texto}.
               </span>{" "}
               {HITO.detalle}
             </p>
+            {HITO.aviso && (
+              <p
+                style={entra(540)}
+                className="flex max-w-[38rem] entrada items-start gap-2.5 rounded-sm border border-oro/70 bg-oro-tinte px-4 py-3 text-left text-[14px] leading-snug font-semibold text-oro-claro sm:text-[18px]"
+              >
+                <IconoInfo className="mt-0.5 size-5 shrink-0 text-oro" />
+                {HITO.aviso}
+              </p>
+            )}
+            {HITO.firma && (
+              <p
+                style={entra(560)}
+                className="-mt-2 entrada font-cond text-[12px] font-bold tracking-[0.14em] text-oro uppercase sm:text-[19px] sm:tracking-[0.18em]"
+              >
+                — {HITO.firma}
+              </p>
+            )}
+            {HITO.contacto && (
+              <a
+                href={HITO.contacto.url}
+                target="_blank"
+                rel="noreferrer"
+                style={entra(580)}
+                className="group -mt-1 flex entrada items-center gap-2 rounded-full border border-[#0a66c2]/70 bg-[#0a66c2]/15 px-4 py-2 text-[13px] font-semibold text-crema transition-colors hover:bg-[#0a66c2] sm:text-[16px]"
+              >
+                <IconoLinkedIn className="size-4 shrink-0 text-[#4c9be8] transition-colors group-hover:text-white sm:size-5" />
+                {HITO.contacto.texto}
+              </a>
+            )}
 
             <div
               style={entra(620)}
@@ -365,7 +399,7 @@ export function Hito() {
               <Link
                 href={HITO.boton.href}
                 onClick={cerrar}
-                className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-sm bg-oro px-6 py-4 font-cond text-[14px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.3)] transition-colors hover:bg-oro-claro sm:w-auto sm:px-10"
+                className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-sm bg-oro px-6 py-4 font-cond text-[16px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.3)] transition-colors hover:bg-oro-claro sm:w-auto sm:px-10 sm:text-[18px]"
               >
                 <span
                   aria-hidden
@@ -381,7 +415,7 @@ export function Hito() {
               <button
                 type="button"
                 onClick={cerrar}
-                className="cursor-pointer py-1 font-cond text-[12px] font-bold tracking-[0.18em] text-tenue uppercase transition-colors hover:text-oro"
+                className="cursor-pointer py-1 font-cond text-[14px] font-bold tracking-[0.18em] text-tenue uppercase transition-colors hover:text-oro"
               >
                 Seguir viendo la web
               </button>
