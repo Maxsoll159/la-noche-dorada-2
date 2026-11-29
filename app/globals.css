@@ -1000,3 +1000,91 @@ html[data-cargando] .entrada-flotante {
       0 0;
   }
 }
+
+/* Flag de ganador: el brillo que cruza la cinta, el trofeo que late y el
+   halo dorado que respira. */
+@keyframes ganador-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility ganador-entra {
+  animation: ganador-entra 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+}
+
+@keyframes ganador-brillo {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-22deg);
+  }
+}
+
+@utility ganador-brillo {
+  animation: ganador-brillo 2.8s ease-in-out infinite;
+}
+
+@keyframes ganador-trofeo {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  76% {
+    transform: rotate(-14deg) scale(1.2);
+  }
+  84% {
+    transform: rotate(10deg) scale(1.15);
+  }
+  92% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+@utility ganador-trofeo {
+  animation: ganador-trofeo 2.8s ease-in-out infinite;
+}
+
+@keyframes ganador-halo {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 2px rgba(240, 212, 122, 0.9),
+      inset 0 0 26px rgba(212, 175, 55, 0.25),
+      0 0 18px rgba(212, 175, 55, 0.25);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 241, 194, 1),
+      inset 0 0 48px rgba(212, 175, 55, 0.45),
+      0 0 36px rgba(212, 175, 55, 0.55);
+  }
+}
+
+@utility ganador-halo {
+  animation: ganador-halo 2.8s ease-in-out infinite;
+}
+
+@keyframes ganador-sello {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(240, 212, 122, 0.85);
+  }
+}
+
+@utility ganador-sello {
+  animation:
+    ganador-entra 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.25) both,
+    ganador-sello 2.8s ease-in-out 0.7s infinite;
+}

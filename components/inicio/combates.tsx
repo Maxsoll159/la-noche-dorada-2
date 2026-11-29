@@ -137,8 +137,8 @@ function CardCombate({ c }: { c: Combate }) {
           href="#pronosticos"
           className="flex min-h-9 w-fit items-center gap-2 rounded-sm border border-oro-profundo px-2.5 py-1.5 font-cond text-[11px] font-bold tracking-[0.14em] text-oro uppercase transition-colors hover:border-oro hover:bg-oro-tinte sm:px-3.5 sm:py-2 sm:tracking-[0.16em]"
         >
-          <span className="sm:hidden">Votar</span>
-          <span className="hidden sm:inline">Votar pronóstico</span>
+          <span className="sm:hidden">Pronóstico</span>
+          <span className="hidden sm:inline">Ver pronóstico</span>
           <IconoFlechaDerecha
             size={12}
             strokeWidth={2.6}

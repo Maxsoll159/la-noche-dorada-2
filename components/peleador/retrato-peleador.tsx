@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Peleador } from "@/lib/evento";
+import { CintaGanador } from "@/components/ui/sello-ganador";
 
 export function RetratoPeleador({
   peleador,
@@ -32,6 +33,10 @@ export function RetratoPeleador({
           className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,11,13,0.35)_0%,transparent_26%,transparent_62%,rgba(11,11,13,0.5)_84%,rgba(11,11,13,0.95)_100%)]"
         />
         <Escuadras />
+        <CintaGanador
+          slug={peleador.slug}
+          className="absolute inset-x-0 top-0 py-2.5 text-[15px] sm:text-[17px]"
+        />
       </div>
 
       <span aria-hidden className="marco-vivo">

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconoFlechaDerecha } from "@/assets/icons";
 import { BANDERAS, type Peleador } from "@/lib/evento";
 import { Bandera } from "@/components/ui/bandera";
+import { SelloGanador } from "@/components/ui/sello-ganador";
 import { SIZES_FIGURA, type Lado } from "./constantes";
 
 function Cargando() {
@@ -115,6 +116,7 @@ export function Rotulo({ peleador, lado }: { peleador: Peleador; lado: Lado }) {
           />
           {BANDERAS[peleador.pais].nombre}
         </p>
+        <SelloGanador slug={peleador.slug} />
         <h3 className="texto-oro -skew-x-6 text-[20px] leading-[1.08] break-words drop-shadow-[0_8px_22px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.02] sm:text-[30px] lg:text-[36px]">
           {peleador.nombre}
         </h3>

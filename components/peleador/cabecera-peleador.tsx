@@ -6,6 +6,7 @@ import { VideoFondo } from "@/components/ui/video-fondo";
 import { FichaFisica } from "./ficha-fisica";
 import { RedesPeleador } from "./redes-peleador";
 import { RetratoPeleador } from "./retrato-peleador";
+import { SelloGanador } from "@/components/ui/sello-ganador";
 import { TarjetaRival } from "./tarjeta-rival";
 
 export function CabeceraPeleador({
@@ -85,6 +86,10 @@ export function CabeceraPeleador({
               <Bandera pais={peleador.pais} className="h-3.5 w-[21px]" />
               {pais.nombre}
             </p>
+            <SelloGanador
+              slug={peleador.slug}
+              className="mt-1 px-3.5 py-2 text-[13px] sm:text-[14px]"
+            />
           </div>
 
           <RetratoPeleador peleador={peleador} style={entra(240)} />

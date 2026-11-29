@@ -61,7 +61,7 @@ export function Pesaje() {
         {ULTIMO && (
           <div className="flex flex-col gap-3">
             <p className="text-center font-cond text-[12px] font-bold tracking-[0.2em] text-oro-medio uppercase lg:text-left">
-              Último en la balanza
+              {PESAJE.enVivo ? "Último en la balanza" : "Cerró la balanza"}
             </p>
             <TarjetaPesaje c={ULTIMO} />
           </div>

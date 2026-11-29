@@ -24,6 +24,13 @@ export const PRESENTACION = {
 
 export const PRONOSTICOS_ACTIVOS = true;
 
+// Reproductor de Kick en el hero de la portada (#en-vivo). En true reemplaza
+// la cuenta regresiva y los botones de entradas/pronósticos y achica el logo;
+// en false el hero vuelve a ser el de siempre.
+export const TRANSMISION = {
+  activo: true,
+} as const;
+
 // Modal de anuncio en la portada. Se muestra una vez por dispositivo: cambiar
 // `clave` lo vuelve a mostrar. `activo` en false lo esconde.
 //
@@ -41,7 +48,7 @@ export const HITO = {
   titulo: "¡Hermanos Yaipén se suma a la noche!",
   texto: "Ya son dos: Bareto y Hermanos Yaipén",
   detalle:
-    "La cumbia también sube al ring. Escucha sus canciones en la web y atento, que todavía quedan artistas secretos por revelar.",
+    "La cumbia también sube al ring. Escucha sus canciones en la web y ven a gozarla en el Coliseo.",
   boton: { texto: "Ver los artistas", href: "/artistas" },
 } as const;
 
@@ -76,7 +83,7 @@ export const PREVENTAS = {
 export const REDES_ACTUALIZADAS = "septiembre de 2026";
 
 export const NAV: readonly { href: string; label: string; tag?: string }[] = [
-  { href: "/pesaje", label: "Pesaje", tag: "Nuevo" },
+  { href: "/#en-vivo", label: "En vivo", tag: "Ahora" },
   { href: "/#cara-a-cara", label: "Cara a cara" },
   { href: "/#pronosticos", label: "Pronósticos" },
   { href: "/artistas", label: "Artistas", tag: "Nuevo" },

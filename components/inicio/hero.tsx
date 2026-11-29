@@ -6,9 +6,12 @@ import {
   IconoPin,
   IconoReloj,
 } from "@/assets/icons";
-import { EVENTO, PREVENTAS } from "@/lib/evento";
+import { EVENTO, PREVENTAS, TRANSMISION } from "@/lib/evento";
 import { LOGO } from "@/lib/imagenes";
 import { CuentaRegresiva } from "@/components/ui/cuenta-regresiva";
+import { EnVivo } from "./en-vivo";
+
+const VIVO = TRANSMISION.activo;
 
 const BRASAS: readonly {
   x: string;
@@ -89,7 +92,13 @@ export function Hero() {
         className="absolute inset-0 -z-10 respirar bg-[radial-gradient(45%_40%_at_50%_40%,rgba(212,175,55,0.18)_0%,rgba(212,175,55,0)_100%)]"
       />
 
-      <div className="mx-auto flex w-full max-w-contenido flex-1 flex-col items-center justify-center gap-6 px-6 pt-28 pb-14 text-center sm:gap-7 sm:pt-32 sm:pb-16 lg:gap-6 lg:px-14 lg:pt-28 lg:pb-20">
+      <div
+        className={`mx-auto flex w-full max-w-contenido flex-1 flex-col items-center justify-center text-center lg:px-14 ${
+          VIVO
+            ? "gap-5 px-5 pt-24 pb-12 sm:px-6 sm:pt-28 lg:pt-24"
+            : "gap-6 px-6 pt-28 pb-14 sm:gap-7 sm:pt-32 sm:pb-16 lg:gap-6 lg:pt-28 lg:pb-20"
+        }`}
+      >
         <h1 className="sr-only">
           {EVENTO.nombre} — {EVENTO.fechaLarga} en el {EVENTO.sede}
         </h1>
@@ -99,7 +108,11 @@ export function Hero() {
           preload
           fetchPriority="high"
           style={{ animationDelay: "180ms, 1030ms" }}
-          className="w-[72%] max-w-[520px] entrada-flotante drop-shadow-[0_18px_60px_rgba(0,0,0,0.6)] sm:w-full lg:max-w-[400px]"
+          className={`entrada-flotante drop-shadow-[0_18px_60px_rgba(0,0,0,0.6)] ${
+            VIVO
+              ? "w-[44%] max-w-[200px] lg:max-w-[220px]"
+              : "w-[72%] max-w-[520px] sm:w-full lg:max-w-[400px]"
+          }`}
         />
 
         <div
@@ -135,47 +148,62 @@ export function Hero() {
           </ul>
         </div>
 
-        <div style={{ animationDelay: "540ms" }} className="w-full entrada">
-          <CuentaRegresiva inicioISO={EVENTO.inicioISO} />
-        </div>
-
-        <div
-          style={{ animationDelay: "680ms" }}
-          className="flex w-full entrada flex-col items-center gap-3"
-        >
-          <div className="flex w-full items-stretch gap-3 sm:w-auto sm:items-center">
-            <a
-              href={EVENTO.entradasUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex flex-1 items-center justify-center gap-2.5 rounded-sm bg-oro px-4 py-3.5 font-cond text-[13px] font-bold tracking-[0.12em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.25)] transition-colors hover:bg-oro-claro sm:flex-none sm:px-8 sm:py-4 sm:text-[15px] sm:tracking-[0.14em]"
-            >
-              <span className="sm:hidden">Entradas</span>
-              <span className="hidden sm:inline">Comprar entradas</span>
-              <IconoExterno size={17} strokeWidth={2.2} />
-            </a>
-            <a
-              href="#pronosticos"
-              className="flex flex-1 items-center justify-center rounded-sm border border-oro/70 bg-noche/60 px-4 py-3.5 font-cond text-[13px] font-bold tracking-[0.12em] text-oro-claro uppercase backdrop-blur-sm transition-colors hover:border-oro hover:bg-oro-tinte sm:flex-none sm:px-8 sm:py-4 sm:text-[15px] sm:tracking-[0.14em]"
-            >
-              <span className="sm:hidden">Pronósticos</span>
-              <span className="hidden sm:inline">Armar mis pronósticos</span>
-            </a>
+        {VIVO ? (
+          <div
+            style={{ animationDelay: "540ms" }}
+            className="flex w-full entrada justify-center"
+          >
+            <EnVivo />
           </div>
-          <p className="flex items-center gap-2 font-cond text-[11px] font-bold tracking-[0.16em] text-oro-medio uppercase">
-            <span
-              aria-hidden
-              className="inline-block size-[6px] latido rounded-full bg-oro shadow-[0_0_10px_rgba(212,175,55,0.9)]"
-            />
-            {PREVENTAS.actual.nombre} abierta
-            <span className="text-tenue">
-              · {PREVENTAS.actual.vigencia}
-            </span>
-          </p>
-        </div>
+        ) : (
+          <>
+            <div style={{ animationDelay: "540ms" }} className="w-full entrada">
+              <CuentaRegresiva inicioISO={EVENTO.inicioISO} />
+            </div>
+
+            <div
+              style={{ animationDelay: "680ms" }}
+              className="flex w-full entrada flex-col items-center gap-3"
+            >
+              <div className="flex w-full items-stretch gap-3 sm:w-auto sm:items-center">
+                <a
+                  href={EVENTO.entradasUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-1 items-center justify-center gap-2.5 rounded-sm bg-oro px-4 py-3.5 font-cond text-[13px] font-bold tracking-[0.12em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.25)] transition-colors hover:bg-oro-claro sm:flex-none sm:px-8 sm:py-4 sm:text-[15px] sm:tracking-[0.14em]"
+                >
+                  <span className="sm:hidden">Entradas</span>
+                  <span className="hidden sm:inline">Comprar entradas</span>
+                  <IconoExterno size={17} strokeWidth={2.2} />
+                </a>
+                <a
+                  href="#pronosticos"
+                  className="flex flex-1 items-center justify-center rounded-sm border border-oro/70 bg-noche/60 px-4 py-3.5 font-cond text-[13px] font-bold tracking-[0.12em] text-oro-claro uppercase backdrop-blur-sm transition-colors hover:border-oro hover:bg-oro-tinte sm:flex-none sm:px-8 sm:py-4 sm:text-[15px] sm:tracking-[0.14em]"
+                >
+                  <span className="sm:hidden">Pronósticos</span>
+                  <span className="hidden sm:inline">
+                    Armar mis pronósticos
+                  </span>
+                </a>
+              </div>
+              <p className="flex items-center gap-2 font-cond text-[11px] font-bold tracking-[0.16em] text-oro-medio uppercase">
+                <span
+                  aria-hidden
+                  className="inline-block size-[6px] latido rounded-full bg-oro shadow-[0_0_10px_rgba(212,175,55,0.9)]"
+                />
+                {PREVENTAS.actual.nombre} abierta
+                <span className="text-tenue">
+                  · {PREVENTAS.actual.vigencia}
+                </span>
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
-      <div className="hidden lg:absolute lg:bottom-5 lg:left-1/2 lg:block lg:-translate-x-1/2">
+      <div
+        className={`hidden lg:absolute lg:bottom-5 lg:left-1/2 lg:-translate-x-1/2 ${VIVO ? "" : "lg:block"}`}
+      >
         <a
           href="#combates"
           style={{ animationDelay: "820ms" }}

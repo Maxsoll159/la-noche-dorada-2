@@ -47,6 +47,9 @@ function Video() {
       </div>
     );
   }
+  // Terminado el pesaje, el canal de Kick ya transmite otra cosa (la velada):
+  // sin video de YouTube no se muestra reproductor.
+  if (!PESAJE.enVivo) return null;
   // Reproductor oficial de Kick con el canal en vivo.
   return (
     <div className="flex flex-col gap-3">

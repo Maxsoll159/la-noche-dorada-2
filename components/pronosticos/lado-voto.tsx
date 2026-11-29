@@ -3,6 +3,7 @@ import { IconoVoto } from "@/assets/icons";
 import type { Combate } from "@/lib/evento";
 import type { Lado } from "@/lib/votacion";
 import { Bandera } from "@/components/ui/bandera";
+import { Cinta, Sello } from "@/components/ui/sello-ganador";
 
 const SIZES_LOSETA = "(min-width: 1024px) 270px, calc(50vw - 34px)";
 
@@ -55,7 +56,10 @@ export function LadoVoto({
 }) {
   const sitio = posicion ?? lado;
   const izquierda = sitio === "a";
-  const destacado = resultado ? resultado === "gano" : lidera;
+  const gano = resultado === "gano";
+  // Con resultado, la cinta de arriba es la de "Ganador" y no la de "Tu voto".
+  const cinta = gano || (votado && !resultado);
+  const destacado = resultado ? gano : lidera;
   const apagado = resultado === "perdio" || (otroVotado && puedeVotar);
   return (
     <button
@@ -91,7 +95,8 @@ export function LadoVoto({
         }`}
       />
 
-      {votado && (
+      {gano && <Cinta className="py-1.5 text-[12px] sm:text-[13px]" />}
+      {votado && !resultado && (
         <span className="absolute inset-x-0 top-0 z-10 flex items-center justify-center gap-1.5 bg-oro py-1 font-cond text-[11px] font-bold tracking-[0.18em] text-noche uppercase">
           <IconoVoto size={16} className="shrink-0" />
           Tu voto
@@ -119,7 +124,7 @@ export function LadoVoto({
       <span
         aria-hidden
         className={`absolute grid h-5 min-w-5 place-items-center px-1 font-display text-[12px] leading-none text-white ${
-          votado ? "top-6" : "top-[3px]"
+          cinta ? "top-7" : "top-[3px]"
         } ${izquierda ? "left-0 rounded-br-[3px]" : "right-0 rounded-bl-[3px]"} ${NUMERO[sitio].fondo}`}
       >
         {NUMERO[sitio].n}
@@ -127,7 +132,7 @@ export function LadoVoto({
 
       <span
         className={`absolute flex flex-col ${
-          votado ? "top-8 sm:top-9" : "top-2.5 sm:top-3"
+          cinta ? "top-9 sm:top-10" : "top-2.5 sm:top-3"
         } ${izquierda ? "right-3 items-end sm:right-4" : "left-3 items-start sm:left-4"}`}
       >
         <span
@@ -177,11 +182,9 @@ export function LadoVoto({
             {peleador.nombre}
           </span>
         </span>
-        {resultado === "gano" ? (
-          <span className="rounded-full bg-oro px-2.5 py-[3px] font-cond text-[11px] font-bold tracking-[0.16em] text-noche uppercase">
-            Ganó
-          </span>
-        ) : votado ? (
+        {gano ? (
+          <Sello />
+        ) : resultado ? null : votado ? (
           <span className="font-cond text-[11px] font-bold tracking-[0.14em] text-oro-claro uppercase">
             Tocar para quitar
           </span>

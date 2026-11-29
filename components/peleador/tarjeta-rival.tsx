@@ -65,7 +65,7 @@ export function TarjetaRival({
           href="#pronostico"
           className="flex items-center justify-center gap-2 bg-oro px-3 py-3 font-cond text-[12px] font-bold tracking-[0.14em] text-noche uppercase transition-colors hover:bg-oro-claro"
         >
-          Votar pronóstico
+          Ver pronóstico
         </a>
         <a
           href="#combate"
