@@ -27,9 +27,6 @@ export const ARTISTAS: readonly Artista[] = [
     // Perfil oficial "Hnos Yaipén"; hay otro "Hermanos Yaipen" casi vacío.
     spotify: "1MD1SEYZh3dbCa2M7YVjPg",
   },
-  { nombre: null },
-  { nombre: null },
-  { nombre: null },
 ];
 
 export function artistaDe(slug: string) {

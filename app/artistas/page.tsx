@@ -11,7 +11,7 @@ import { Seccion } from "@/components/ui/seccion";
 
 const CONFIRMADOS = ARTISTAS.filter((a) => a.nombre);
 
-const DESCRIPCION = `La música de ${EVENTO.nombre}: ${CONFIRMADOS.map((a) => a.nombre).join(", ")} y más artistas por anunciar. ${EVENTO.fechaLarga} en el ${EVENTO.sede}, Lima.`;
+const DESCRIPCION = `La música de ${EVENTO.nombre}: ${CONFIRMADOS.map((a) => a.nombre).join(", ")}. ${EVENTO.fechaLarga} en el ${EVENTO.sede}, Lima.`;
 
 export const metadata: Metadata = {
   title: "Artistas",
@@ -242,7 +242,7 @@ export default function Page() {
           id="artistas"
           antetitulo="La música de la noche"
           titulo="Artistas"
-          bajada={`${EVENTO.nombre} no es solo boxeo: estos artistas ponen la música en el ${EVENTO.sede}. Pronto revelamos a los que faltan.`}
+          bajada={`${EVENTO.nombre} no es solo boxeo: estos artistas ponen la música en el ${EVENTO.sede}.`}
           ancho="amplio"
         >
           <div className="relative flex w-full flex-col gap-10">
