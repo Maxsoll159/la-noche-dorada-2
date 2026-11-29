@@ -17,6 +17,7 @@ export const COMBATES: Combate[] = [
     billing: "Combate estelar",
     estelar: true,
     arte: "/combates/jh-canita.webp",
+    pelea: "KGEqRGkQqjo",
     a: crearPeleador("jh", "JH de la Cruz", "CO"),
     b: crearPeleador("canita", "Cañita", "PE"),
   },
