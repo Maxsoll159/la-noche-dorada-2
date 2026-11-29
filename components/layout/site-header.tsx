@@ -11,6 +11,8 @@ import {
   FranjaAnuncio,
   useAnuncioVisible,
 } from "./franja-anuncio";
+import { FranjaCreador } from "./franja-creador";
+import { PROMO } from "@/lib/evento";
 
 function Etiqueta({
   children,
@@ -104,7 +106,9 @@ export function SiteHeader() {
     <>
       {/* La franja va dentro del header fijo; este hueco empuja la página
           para que la franja no tape el comienzo del contenido. */}
-      {anuncio.visible && <div aria-hidden className={ALTO_FRANJA} />}
+      {(anuncio.visible || PROMO.activo) && (
+        <div aria-hidden className={ALTO_FRANJA} />
+      )}
       <div
         aria-hidden
         onClick={() => setAbierto(false)}
@@ -119,7 +123,11 @@ export function SiteHeader() {
             : "border-transparent bg-transparent"
         }`}
       >
-        {anuncio.visible && <FranjaAnuncio dias={anuncio.dias} />}
+        {anuncio.visible ? (
+          <FranjaAnuncio dias={anuncio.dias} />
+        ) : (
+          PROMO.activo && <FranjaCreador />
+        )}
 
         <div
           aria-hidden

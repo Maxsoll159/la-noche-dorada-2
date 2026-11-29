@@ -66,6 +66,16 @@ export const HITO = {
   boton: { texto: "Ver resultados", href: "/#pronosticos" },
 } as const;
 
+// Franja del creador de la web sobre el header, en todas las páginas.
+// `activo` en false la quita. Si ANUNCIO también está activo, gana ANUNCIO.
+export const PROMO = {
+  activo: true,
+  autor: "Martín Ríos Tineo",
+  mensaje: "¿Necesitas una web o un proyecto?",
+  boton: "Contáctame",
+  url: "https://www.linkedin.com/in/martin-rios-tineo/",
+} as const;
+
 // Franja de anuncio fija sobre el header, en todas las páginas. `activo` en
 // false la quita. `dia` (en hora de Lima) alimenta el "Faltan 3 días /
 // Mañana / Hoy"; pasado ese día la franja se esconde sola. Los `mensajes`
