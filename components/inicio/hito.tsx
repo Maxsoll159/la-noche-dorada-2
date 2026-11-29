@@ -190,235 +190,239 @@ export function Hito() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="titulo-hito"
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain"
     >
       <button
         type="button"
         aria-label="Cerrar"
         tabIndex={-1}
         onClick={cerrar}
-        className={`absolute inset-0 cursor-default bg-noche/85 backdrop-blur-md ${
+        className={`fixed inset-0 cursor-default bg-noche/85 backdrop-blur-md ${
           sale ? "hito-telon-sale" : "hito-telon"
         }`}
       />
 
-      <div
-        ref={panel}
-        tabIndex={-1}
-        className={`relative w-full max-w-[720px] outline-none ${
-          sale ? "hito-sale" : "hito-entra"
-        }`}
-      >
-        <span
-          aria-hidden
-          className={`pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(212,175,55,0.35),rgba(212,175,55,0))] blur-2xl transition-opacity duration-1000 ${
-            celebrando ? "opacity-100" : "opacity-50"
-          }`}
-        />
-
-        {/* La X asoma por fuera de la esquina para no pisar la escuadra */}
-        <button
-          ref={cerrarRef}
-          type="button"
-          onClick={cerrar}
-          aria-label="Cerrar"
-          className="absolute -top-3 -right-2 z-30 grid size-10 cursor-pointer place-items-center rounded-full border border-oro-profundo bg-noche text-oro shadow-[0_8px_20px_rgba(0,0,0,0.7)] transition-colors hover:border-oro hover:bg-oro hover:text-noche sm:-top-4 sm:-right-4"
-        >
-          <IconoCerrar size={16} strokeWidth={2.4} />
-        </button>
-
+      {/* Si el modal no entra en la pantalla (celular), el contenedor hace
+          scroll y la X de arriba sigue al alcance. */}
+      <div className="pointer-events-none relative flex min-h-full items-center justify-center px-4 pt-7 pb-6 sm:p-6">
         <div
-          className={`relative isolate overflow-hidden rounded-md border bg-[linear-gradient(170deg,#1f180a_0%,#110e08_42%,#0b0b0d_100%)] px-6 pt-9 pb-7 text-center shadow-[0_40px_120px_-30px_rgba(0,0,0,1),0_0_60px_-20px_rgba(212,175,55,0.6)] transition-[border-color] duration-700 sm:px-10 sm:pt-10 sm:pb-9 ${
-            celebrando ? "border-oro" : "border-oro-profundo"
+          ref={panel}
+          tabIndex={-1}
+          className={`pointer-events-auto relative w-full max-w-[720px] outline-none ${
+            sale ? "hito-sale" : "hito-entra"
           }`}
         >
-          <Estrellas />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgba(212,175,55,0.035)_0_1px,transparent_1px_12px)]"
+            className={`pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(212,175,55,0.35),rgba(212,175,55,0))] blur-2xl transition-opacity duration-1000 ${
+              celebrando ? "opacity-100" : "opacity-50"
+            }`}
           />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-oro-claro to-transparent"
-          />
-          <Escuadra x="left" y="top" />
-          <Escuadra x="right" y="top" />
-          <Escuadra x="left" y="bottom" />
-          <Escuadra x="right" y="bottom" />
 
-          {/* Confeti dorado que cae en la celebración */}
-          {celebrando && (
+          {/* La X asoma por fuera de la esquina para no pisar la escuadra */}
+          <button
+            ref={cerrarRef}
+            type="button"
+            onClick={cerrar}
+            aria-label="Cerrar"
+            className="absolute -top-3 -right-2 z-30 grid size-10 cursor-pointer place-items-center rounded-full border border-oro-profundo bg-noche text-oro shadow-[0_8px_20px_rgba(0,0,0,0.7)] transition-colors hover:border-oro hover:bg-oro hover:text-noche sm:-top-4 sm:-right-4"
+          >
+            <IconoCerrar size={16} strokeWidth={2.4} />
+          </button>
+
+          <div
+            className={`relative isolate overflow-hidden rounded-md border bg-[linear-gradient(170deg,#1f180a_0%,#110e08_42%,#0b0b0d_100%)] px-5 pt-7 pb-6 text-center shadow-[0_40px_120px_-30px_rgba(0,0,0,1),0_0_60px_-20px_rgba(212,175,55,0.6)] transition-[border-color] duration-700 sm:px-10 sm:pt-10 sm:pb-9 ${
+              celebrando ? "border-oro" : "border-oro-profundo"
+            }`}
+          >
+            <Estrellas />
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-            >
-              {CONFETI.map((c, i) => (
-                <span
-                  key={i}
-                  style={
-                    {
-                      left: c.left,
-                      width: c.ancho,
-                      height: c.alto,
-                      backgroundColor: c.color,
-                      "--dur": c.dur,
-                      "--retardo": c.retardo,
-                      "--deriva": c.deriva,
-                      "--giro": c.giro,
-                    } as CSSProperties
-                  }
-                  className="absolute -top-4 confeti rounded-[1px]"
-                />
-              ))}
-            </span>
-          )}
+              className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgba(212,175,55,0.035)_0_1px,transparent_1px_12px)]"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-oro-claro to-transparent"
+            />
+            <Escuadra x="left" y="top" />
+            <Escuadra x="right" y="top" />
+            <Escuadra x="left" y="bottom" />
+            <Escuadra x="right" y="bottom" />
 
-          <div className="relative flex flex-col items-center gap-5">
-            {CON_CIFRA || !HITO.imagen ? (
-              <Image
-                {...LOGO}
-                alt=""
-                sizes="96px"
-                style={entra(150)}
-                className="w-[88px] entrada drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)] sm:w-[96px]"
-              />
-            ) : (
+            {/* Confeti dorado que cae en la celebración */}
+            {celebrando && (
               <span
-                style={entra(150)}
-                className="relative grid size-[150px] entrada place-items-center sm:size-[176px]"
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
               >
-                <span
-                  aria-hidden
-                  className={`absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.5)_0%,rgba(212,175,55,0)_70%)] transition-opacity duration-700 ${
-                    celebrando ? "calvo-aura opacity-100" : "opacity-60"
-                  }`}
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-[10%] rounded-full border border-oro/60 bg-[linear-gradient(135deg,#2a2010_0%,#0b0b0d_75%)] shadow-[0_0_34px_rgba(212,175,55,0.35)]"
-                />
-                <Image
-                  src={HITO.imagen}
-                  alt=""
-                  width={256}
-                  height={256}
-                  sizes="176px"
-                  className={`relative size-[82%] drop-shadow-[0_14px_30px_rgba(0,0,0,0.8)] ${
-                    HITO.fotoRedonda
-                      ? "rounded-full border-2 border-oro object-cover"
-                      : "object-contain"
-                  } ${celebrando ? "calvo-saluda" : ""}`}
-                />
+                {CONFETI.map((c, i) => (
+                  <span
+                    key={i}
+                    style={
+                      {
+                        left: c.left,
+                        width: c.ancho,
+                        height: c.alto,
+                        backgroundColor: c.color,
+                        "--dur": c.dur,
+                        "--retardo": c.retardo,
+                        "--deriva": c.deriva,
+                        "--giro": c.giro,
+                      } as CSSProperties
+                    }
+                    className="absolute -top-4 confeti rounded-[1px]"
+                  />
+                ))}
               </span>
             )}
 
-            <p
-              style={entra(260)}
-              className="flex entrada items-center gap-3 font-cond text-[14px] font-bold tracking-[0.3em] text-oro uppercase sm:text-[16px]"
-            >
-              <span aria-hidden className="h-px w-8 bg-oro-profundo" />
-              {HITO.antetitulo}
-              <span aria-hidden className="h-px w-8 bg-oro-profundo" />
-            </p>
-
-            <div
-              style={entra(380)}
-              className="flex entrada flex-col items-center"
-            >
-              {CON_CIFRA && (
-                <p
-                  aria-hidden
-                  className={`relative texto-oro -skew-x-6 font-display text-[80px] leading-none tabular-nums transition-[filter] duration-700 sm:text-[150px] ${
-                    celebrando
-                      ? "drop-shadow-[0_0_34px_rgba(212,175,55,0.8)]"
-                      : "drop-shadow-[0_0_14px_rgba(212,175,55,0.25)]"
-                  }`}
+            <div className="relative flex flex-col items-center gap-3.5 sm:gap-5">
+              {CON_CIFRA || !HITO.imagen ? (
+                <Image
+                  {...LOGO}
+                  alt=""
+                  sizes="96px"
+                  style={entra(150)}
+                  className="w-[64px] entrada drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)] sm:w-[96px]"
+                />
+              ) : (
+                <span
+                  style={entra(150)}
+                  className="relative grid size-[150px] entrada place-items-center sm:size-[176px]"
                 >
-                  {numero.format(valor)}
-                  <span className="text-[0.5em]">+</span>
-                </p>
+                  <span
+                    aria-hidden
+                    className={`absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.5)_0%,rgba(212,175,55,0)_70%)] transition-opacity duration-700 ${
+                      celebrando ? "calvo-aura opacity-100" : "opacity-60"
+                    }`}
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-[10%] rounded-full border border-oro/60 bg-[linear-gradient(135deg,#2a2010_0%,#0b0b0d_75%)] shadow-[0_0_34px_rgba(212,175,55,0.35)]"
+                  />
+                  <Image
+                    src={HITO.imagen}
+                    alt=""
+                    width={256}
+                    height={256}
+                    sizes="176px"
+                    className={`relative size-[82%] drop-shadow-[0_14px_30px_rgba(0,0,0,0.8)] ${
+                      HITO.fotoRedonda
+                        ? "rounded-full border-2 border-oro object-cover"
+                        : "object-contain"
+                    } ${celebrando ? "calvo-saluda" : ""}`}
+                  />
+                </span>
               )}
-              <h2
-                id="titulo-hito"
-                className={`-mt-1 text-[30px] leading-[1.05] tracking-wide text-crema sm:text-[58px] ${
-                  CON_CIFRA ? "" : "texto-oro"
-                }`}
+
+              <p
+                style={entra(260)}
+                className="flex entrada items-center gap-3 font-cond text-[14px] font-bold tracking-[0.3em] text-oro uppercase sm:text-[16px]"
+              >
+                <span aria-hidden className="h-px w-8 bg-oro-profundo" />
+                {HITO.antetitulo}
+                <span aria-hidden className="h-px w-8 bg-oro-profundo" />
+              </p>
+
+              <div
+                style={entra(380)}
+                className="flex entrada flex-col items-center"
               >
                 {CON_CIFRA && (
-                  <span className="sr-only">
-                    Más de {numero.format(HITO.cifra ?? 0)}.{" "}
-                  </span>
+                  <p
+                    aria-hidden
+                    className={`relative texto-oro -skew-x-6 font-display text-[64px] leading-none tabular-nums transition-[filter] duration-700 sm:text-[150px] ${
+                      celebrando
+                        ? "drop-shadow-[0_0_34px_rgba(212,175,55,0.8)]"
+                        : "drop-shadow-[0_0_14px_rgba(212,175,55,0.25)]"
+                    }`}
+                  >
+                    {numero.format(valor)}
+                    <span className="text-[0.5em]">+</span>
+                  </p>
                 )}
-                {HITO.titulo}
-              </h2>
-            </div>
+                <h2
+                  id="titulo-hito"
+                  className={`-mt-1 text-[30px] leading-[1.05] tracking-wide text-crema sm:text-[58px] ${
+                    CON_CIFRA ? "" : "texto-oro"
+                  }`}
+                >
+                  {CON_CIFRA && (
+                    <span className="sr-only">
+                      Más de {numero.format(HITO.cifra ?? 0)}.{" "}
+                    </span>
+                  )}
+                  {HITO.titulo}
+                </h2>
+              </div>
 
-            <p
-              style={entra(500)}
-              className="max-w-[38rem] entrada text-[16px] leading-relaxed text-crema/80 sm:text-[24px]"
-            >
-              <span className="font-semibold text-oro-claro">
-                {HITO.texto}.
-              </span>{" "}
-              {HITO.detalle}
-            </p>
-            {HITO.aviso && (
               <p
-                style={entra(540)}
-                className="flex max-w-[38rem] entrada items-start gap-2.5 rounded-sm border border-oro/70 bg-oro-tinte px-4 py-3 text-left text-[14px] leading-snug font-semibold text-oro-claro sm:text-[18px]"
+                style={entra(500)}
+                className="max-w-[38rem] entrada text-[16px] leading-relaxed text-crema/80 sm:text-[24px]"
               >
-                <IconoInfo className="mt-0.5 size-5 shrink-0 text-oro" />
-                {HITO.aviso}
+                <span className="font-semibold text-oro-claro">
+                  {HITO.texto}.
+                </span>{" "}
+                {HITO.detalle}
               </p>
-            )}
-            {HITO.firma && (
-              <p
-                style={entra(560)}
-                className="-mt-2 entrada font-cond text-[12px] font-bold tracking-[0.14em] text-oro uppercase sm:text-[19px] sm:tracking-[0.18em]"
-              >
-                — {HITO.firma}
-              </p>
-            )}
-            {HITO.contacto && (
-              <a
-                href={HITO.contacto.url}
-                target="_blank"
-                rel="noreferrer"
-                style={entra(580)}
-                className="group -mt-1 flex entrada items-center gap-2 rounded-full border border-[#0a66c2]/70 bg-[#0a66c2]/15 px-4 py-2 text-[13px] font-semibold text-crema transition-colors hover:bg-[#0a66c2] sm:text-[16px]"
-              >
-                <IconoLinkedIn className="size-4 shrink-0 text-[#4c9be8] transition-colors group-hover:text-white sm:size-5" />
-                {HITO.contacto.texto}
-              </a>
-            )}
+              {HITO.aviso && (
+                <p
+                  style={entra(540)}
+                  className="flex max-w-[38rem] entrada items-start gap-2.5 rounded-sm border border-oro/70 bg-oro-tinte px-4 py-3 text-left text-[14px] leading-snug font-semibold text-oro-claro sm:text-[18px]"
+                >
+                  <IconoInfo className="mt-0.5 size-5 shrink-0 text-oro" />
+                  {HITO.aviso}
+                </p>
+              )}
+              {HITO.firma && (
+                <p
+                  style={entra(560)}
+                  className="-mt-2 entrada font-cond text-[12px] font-bold tracking-[0.14em] text-oro uppercase sm:text-[19px] sm:tracking-[0.18em]"
+                >
+                  — {HITO.firma}
+                </p>
+              )}
+              {HITO.contacto && (
+                <a
+                  href={HITO.contacto.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={entra(580)}
+                  className="group -mt-1 flex entrada items-center gap-2 rounded-full border border-[#0a66c2]/70 bg-[#0a66c2]/15 px-4 py-2 text-[13px] font-semibold text-crema transition-colors hover:bg-[#0a66c2] sm:text-[16px]"
+                >
+                  <IconoLinkedIn className="size-4 shrink-0 text-[#4c9be8] transition-colors group-hover:text-white sm:size-5" />
+                  {HITO.contacto.texto}
+                </a>
+              )}
 
-            <div
-              style={entra(620)}
-              className="flex w-full entrada flex-col items-center gap-3"
-            >
-              <Link
-                href={HITO.boton.href}
-                onClick={cerrar}
-                className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-sm bg-oro px-6 py-4 font-cond text-[16px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.3)] transition-colors hover:bg-oro-claro sm:w-auto sm:px-10 sm:text-[18px]"
+              <div
+                style={entra(620)}
+                className="flex w-full entrada flex-col items-center gap-3"
               >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 brillo-boton bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                />
-                <span className="relative">{HITO.boton.texto}</span>
-                <IconoFlechaDerecha
-                  size={15}
-                  strokeWidth={2.4}
-                  className="relative transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <button
-                type="button"
-                onClick={cerrar}
-                className="cursor-pointer py-1 font-cond text-[14px] font-bold tracking-[0.18em] text-tenue uppercase transition-colors hover:text-oro"
-              >
-                Seguir viendo la web
-              </button>
+                <Link
+                  href={HITO.boton.href}
+                  onClick={cerrar}
+                  className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-sm bg-oro px-6 py-4 font-cond text-[16px] font-bold tracking-[0.14em] text-noche uppercase shadow-[0_8px_26px_rgba(212,175,55,0.3)] transition-colors hover:bg-oro-claro sm:w-auto sm:px-10 sm:text-[18px]"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 brillo-boton bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                  />
+                  <span className="relative">{HITO.boton.texto}</span>
+                  <IconoFlechaDerecha
+                    size={15}
+                    strokeWidth={2.4}
+                    className="relative transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+                <button
+                  type="button"
+                  onClick={cerrar}
+                  className="cursor-pointer py-1 font-cond text-[14px] font-bold tracking-[0.18em] text-tenue uppercase transition-colors hover:text-oro"
+                >
+                  Seguir viendo la web
+                </button>
+              </div>
             </div>
           </div>
         </div>
